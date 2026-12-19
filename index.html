@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Découvrez les glaces artisanales du Glacier d'Alibaba et composez votre commande."
+    />
+    <meta name="theme-color" content="#fffaf1" />
+    <title>Glacier d'Alibaba — Une cuillère de bonheur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <a class="brand" href="#accueil" aria-label="Glacier d'Alibaba, accueil">
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        <span class="brand-name">Glacier <i>d'Alibaba</i></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#parfums">Nos parfums</a>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#infos">Infos pratiques</a>
+      </nav>
+      <button class="cart-button" id="open-cart" type="button" aria-label="Ouvrir le panier">
+        <span aria-hidden="true">Panier</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </header>
+
+    <main id="contenu">
+      <section class="hero" id="accueil" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-star">✳</span> LE BONHEUR, À LA CUILLÈRE</p>
+          <h1 id="hero-title">Une petite pause<br />qui a <em>tout bon.</em></h1>
+          <p class="hero-text">
+            Des parfums généreux, des ingrédients choisis avec amour et une bonne
+            raison de prendre le temps.
+          </p>
+          <a class="button button-dark" href="#parfums">Découvrir les parfums <span aria-hidden="true">↗</span></a>
+          <div class="hero-note">
+            <span class="note-avatars" aria-hidden="true"><i>🍓</i><i>🍋</i><i>🍫</i></span>
+            <span>Des recettes faites pour être partagées</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+            alt="Cornet de glace artisanale aux couleurs gourmandes"
+          />
+          <span class="hero-sticker" aria-label="Fait avec amour"><span>FAIT AVEC</span><strong>amour</strong><span>✳ DEPUIS TOUJOURS</span></span>
+          <span class="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
+          <span class="hero-sparkle sparkle-two" aria-hidden="true">✴</span>
+        </div>
+        <a class="scroll-cue" href="#parfums"><span></span> FAITES DÉFILER</a>
+      </section>
+
+      <section class="flavours section-wrap" id="parfums" aria-labelledby="flavours-title">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">LE PLUS DUR ? CHOISIR.</p>
+            <h2 id="flavours-title">Nos parfums <em>du moment</em></h2>
+          </div>
+          <p class="section-description">
+            Une envie fruitée, une douceur chocolatée ou une valeur sûre ?
+            Il y a toujours une place pour une boule de plus.
+          </p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrer les parfums">
+          <button class="filter-button is-active" data-filter="tous" type="button" aria-pressed="true">Tout goûter</button>
+          <button class="filter-button" data-filter="fruit" type="button" aria-pressed="false">Fruit &amp; frais</button>
+          <button class="filter-button" data-filter="creme" type="button" aria-pressed="false">Crémeux</button>
+          <button class="filter-button" data-filter="gourmand" type="button" aria-pressed="false">Très gourmand</button>
+        </div>
+        <div class="flavour-grid" id="flavour-grid">
+          <article class="flavour-card" data-category="fruit">
+            <div class="flavour-image image-strawberry">
+              <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Glaces fruitées aux baies rouges" loading="lazy" />
+              <span class="flavour-tag">PETIT COUP DE CŒUR</span>
+            </div>
+            <div class="flavour-info">
+              <div><h3>Fraise des bois</h3><p>Le fruit, rien que le fruit.</p></div>
+              <span class="flavour-price">3,50 €</span>
+            </div>
+            <button class="add-button" type="button" data-product="fraise">Ajouter au panier <span>+</span></button>
+          </article>
+          <article class="flavour-card" data-category="gourmand">
+            <div class="flavour-image image-chocolate">
+              <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Glace au chocolat, nappée d'une sauce généreuse" loading="lazy" />
+              <span class="flavour-tag">100 % RÉCONFORT</span>
+            </div>
+            <div class="flavour-info">
+              <div><h3>Chocolat intense</h3><p>Pour les vrais amoureux du cacao.</p></div>
+              <span class="flavour-price">3,80 €</span>
+            </div>
+            <button class="add-button" type="button" data-product="chocolat">Ajouter au panier <span>+</span></button>
+          </article>
+          <article class="flavour-card" data-category="fruit">
+            <div class="flavour-image image-lemon">
+              <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Sorbet rafraîchissant aux fruits d'été" loading="lazy" />
+              <span class="flavour-tag">FRAIS COMME UN CITRON</span>
+            </div>
+            <div class="flavour-info">
+              <div><h3>Citron givré</h3><p>Le petit peps qui fait du bien.</p></div>
+              <span class="flavour-price">3,50 €</span>
+            </div>
+            <button class="add-button" type="button" data-product="citron">Ajouter au panier <span>+</span></button>
+          </article>
+          <article class="flavour-card" data-category="creme">
+            <div class="flavour-image image-vanilla">
+              <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Glaces crémeuses parsemées de vermicelles" loading="lazy" />
+              <span class="flavour-tag">DOUCEUR CLASSIQUE</span>
+            </div>
+            <div class="flavour-info">
+              <div><h3>Vanille de Madagascar</h3><p>Simple, douce, inoubliable.</p></div>
+              <span class="flavour-price">3,50 €</span>
+            </div>
+            <button class="add-button" type="button" data-product="vanille">Ajouter au panier <span>+</span></button>
+          </article>
+          <article class="flavour-card" data-category="gourmand">
+            <div class="flavour-image image-pistachio">
+              <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Bacs de glace artisanale aux différents parfums" loading="lazy" />
+              <span class="flavour-tag">LE VERT LUI VA SI BIEN</span>
+            </div>
+            <div class="flavour-info">
+              <div><h3>Pistache grillée</h3><p>Un peu de croquant, beaucoup d'amour.</p></div>
+              <span class="flavour-price">4,00 €</span>
+            </div>
+            <button class="add-button" type="button" data-product="pistache">Ajouter au panier <span>+</span></button>
+          </article>
+          <article class="flavour-card" data-category="fruit">
+            <div class="flavour-image image-raspberry">
+              <img src="https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Glaces fruitées en bâtonnet" loading="lazy" />
+              <span class="flavour-tag">PETIT FRUIT, GRAND PLAISIR</span>
+            </div>
+            <div class="flavour-info">
+              <div><h3>Framboise glacée</h3><p>Un nuage fruité à croquer.</p></div>
+              <span class="flavour-price">3,80 €</span>
+            </div>
+            <button class="add-button" type="button" data-product="framboise">Ajouter au panier <span>+</span></button>
+          </article>
+        </div>
+        <p class="flavour-footnote">* Parfum et disponibilité à confirmer directement auprès de la boutique.</p>
+      </section>
+
+      <section class="story-section" id="histoire" aria-labelledby="story-title">
+        <div class="story-image-wrap">
+          <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Une coupe de glace artisanale prête à être dégustée" loading="lazy" />
+          <span class="story-deco" aria-hidden="true">✳</span>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">UN PEU DE DOUCEUR, BEAUCOUP DE CŒUR</p>
+          <h2 id="story-title">On fait la glace.<br /><em>Vous faites le souvenir.</em></h2>
+          <p>
+            Le Glacier d'Alibaba, c'est une invitation à ralentir, à partager
+            et à se resservir. Choisissez vos parfums préférés : on s'occupe du
+            plaisir.
+          </p>
+          <a class="text-link" href="#infos">Venez nous rendre visite <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="visit-section section-wrap" id="infos" aria-labelledby="visit-title">
+        <div class="visit-copy">
+          <p class="eyebrow">ON GARDE UNE PLACE POUR VOUS</p>
+          <h2 id="visit-title">Votre prochaine<br /><em>pause préférée.</em></h2>
+          <p>À emporter, à savourer sur place ou à recevoir chez vous : choisissez ce qui vous fait plaisir au moment de commander.</p>
+          <a class="button button-dark" href="#parfums">Je choisis mes parfums <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="visit-details">
+          <div class="detail-row"><span class="detail-icon">⌖</span><div><h3>La boutique</h3><p>Adresse et horaires à confirmer avec le glacier.</p></div></div>
+          <div class="detail-row"><span class="detail-icon">✆</span><div><h3>Une question ?</h3><p><a href="mailto:glacierali@gmail.com">glacierali@gmail.com</a><br /><a class="whatsapp-link" href="https://wa.me/00000000000" target="_blank" rel="noreferrer">WhatsApp de démonstration ↗</a></p></div></div>
+          <div class="detail-row"><span class="detail-icon">♡</span><div><h3>Retrouvez-nous</h3><p><a href="https://instagram.com/" target="_blank" rel="noreferrer">@glacier.dalibaba.demo · Instagram ↗</a><br /><a href="https://facebook.com/" target="_blank" rel="noreferrer">Glacier d'Alibaba · Facebook ↗</a></p></div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#accueil"><span class="brand-icon" aria-hidden="true">✳</span><span class="brand-name">Glacier <i>d'Alibaba</i></span></a>
+      <p>Une cuillère de bonheur, ça change la journée.</p>
+      <div class="footer-links">
+        <a class="seller-link" href="admin.html">Espace vendeur ↗</a>
+        <a class="seller-link" href="guide.html">Carnet de création ↗</a>
+      </div>
+      <span class="demo-note">Site démo · Paiements et commandes enregistrés sur cet appareil uniquement.</span>
+    </footer>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">VOTRE PETIT PLAISIR</p><h2 id="cart-title">Votre panier</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="cart-dialog" aria-label="Fermer le panier">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary"><span>Total estimé</span><strong id="cart-total">0,00 €</strong></div>
+      <button class="button button-dark checkout-button" id="start-checkout" type="button" disabled>Continuer ma commande <span aria-hidden="true">↗</span></button>
+      <p class="dialog-note">La commande sera visible dans l'espace vendeur de ce navigateur.</p>
+    </dialog>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <form class="checkout-form" id="checkout-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">PLUS QU'UNE PETITE ÉTAPE</p><h2 id="checkout-title">On prépare ça pour vous ?</h2></div>
+          <button class="icon-button" type="button" data-close-dialog="checkout-dialog" aria-label="Fermer la commande">×</button>
+        </div>
+        <label class="field-label" for="customer-name">Votre nom</label>
+        <input id="customer-name" name="name" autocomplete="name" required maxlength="80" placeholder="Ex. Camille Martin" />
+        <label class="field-label" for="customer-phone">Votre numéro de téléphone</label>
+        <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="Pour vous joindre au sujet de la commande" />
+        <fieldset class="choice-fieldset">
+          <legend>Comment souhaitez-vous en profiter ?</legend>
+          <label><input type="radio" name="service" value="À emporter" checked /> À emporter</label>
+          <label><input type="radio" name="service" value="Sur place" /> Sur place</label>
+          <label><input type="radio" name="service" value="Livraison" /> Livraison</label>
+        </fieldset>
+        <div class="delivery-fields" id="delivery-fields" hidden>
+          <label class="field-label" for="delivery-address">Adresse de livraison</label>
+          <input id="delivery-address" name="address" autocomplete="street-address" maxlength="160" placeholder="Adresse complète" />
+        </div>
+        <label class="field-label" for="order-time">Heure souhaitée</label>
+        <input id="order-time" name="time" type="datetime-local" required />
+        <fieldset class="choice-fieldset payment-options">
+          <legend>Comment souhaitez-vous payer ?</legend>
+          <label><input type="radio" name="payment" value="Carte (à confirmer)" checked /> Carte</label>
+          <label><input type="radio" name="payment" value="Espèces" /> Espèces</label>
+          <label><input type="radio" name="payment" value="Paiement mobile" /> Paiement mobile</label>
+        </fieldset>
+        <p class="payment-note">Aucun paiement n'est débité ici. Le règlement sera confirmé avec le glacier.</p>
+        <p class="privacy-note">Mode démo : cette demande reste enregistrée dans ce navigateur et n'est pas transmise au vendeur.</p>
+        <label class="field-label" for="order-note">Une petite précision ? <span>(facultatif)</span></label>
+        <textarea id="order-note" name="note" rows="2" maxlength="240" placeholder="Allergies ou demande particulière"></textarea>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <button class="button button-dark checkout-submit" type="submit">Confirmer ma demande <span aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

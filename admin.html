@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffaf1" />
+    <title>Commandes — Glacier d'Alibaba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Retour au Glacier d'Alibaba">
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        <span class="brand-name">Glacier <i>d'Alibaba</i></span>
+      </a>
+      <a class="seller-link" href="index.html">← Retour à la boutique</a>
+    </header>
+    <main class="admin-main">
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow">LE CARNET DU GLACIER</p>
+          <h1>Les commandes <em>du jour.</em></h1>
+          <p class="admin-lead">Retrouvez ici les demandes créées depuis ce navigateur et mettez à jour leur état.</p>
+        </div>
+        <button class="refresh-button" id="refresh-orders" type="button">Actualiser ↻</button>
+      </div>
+      <div class="local-warning" role="note">
+        <span aria-hidden="true">ⓘ</span>
+        <p><strong>Mode démonstration local.</strong> Ces commandes ne sont visibles que dans ce navigateur et sur cet appareil. Pour les partager entre clients et vendeur, il faudra connecter un serveur sécurisé. Aucun paiement par carte n'est traité.</p>
+      </div>
+      <section class="order-summary" aria-label="Résumé des commandes">
+        <div><span class="summary-label">Demandes reçues</span><strong id="total-orders">0</strong></div>
+        <div><span class="summary-label">À confirmer</span><strong id="pending-orders">0</strong></div>
+        <div><span class="summary-label">À préparer</span><strong id="preparing-orders">0</strong></div>
+      </section>
+      <div class="orders-heading">
+        <h2>Votre carnet</h2>
+        <label class="filter-label" for="status-filter">Afficher
+          <select id="status-filter">
+            <option value="Toutes">Toutes les commandes</option>
+            <option value="À confirmer">À confirmer</option>
+            <option value="Acceptée">Acceptées</option>
+            <option value="En préparation">En préparation</option>
+            <option value="Prête">Prêtes</option>
+            <option value="Terminée">Terminées</option>
+          </select>
+        </label>
+      </div>
+      <div class="orders-list" id="orders-list" aria-live="polite"></div>
+      <a class="back-link" href="index.html">← Revenir aux parfums</a>
+    </main>
+    <footer class="admin-footer">Glacier d'Alibaba · Tableau de bord de démonstration</footer>
+  </body>
+</html>

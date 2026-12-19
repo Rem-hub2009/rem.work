@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f1e7" />
+    <title>Le carnet de création — Glacier d'Alibaba</title>
+    <style>
+      :root {
+        font-family: "DM Sans", sans-serif;
+        color: #24221d;
+        background: #f6f1e7;
+        --green: #56744d;
+        --green-dark: #344a34;
+        --muted: #716b60;
+        --paper: #fffaf1;
+        --serif: "Playfair Display", Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; }
+      a { color: inherit; }
+      .progress { position: fixed; z-index: 20; inset: 0 auto auto 0; width: 0; height: 3px; background: #e98c61; }
+      .guide-header {
+        position: sticky;
+        z-index: 10;
+        top: 3px;
+        display: flex;
+        min-height: 65px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 max(5vw, calc((100vw - 1200px) / 2));
+        border-bottom: 1px solid #e8e1d5;
+        background: rgba(246, 241, 231, .94);
+        backdrop-filter: blur(12px);
+      }
+      .guide-brand { color: var(--green-dark); font-family: var(--serif); font-size: 15px; font-weight: 700; text-decoration: none; }
+      .guide-header a:last-child { color: var(--green-dark); font-size: 10px; font-weight: 700; text-decoration: none; }
+      .guide-hero { padding: 68px 24px 52px; text-align: center; }
+      .eyebrow { margin: 0 0 13px; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.04em; }
+      h1 { margin: 0; font-size: clamp(42px, 7vw, 72px); line-height: 1.05; }
+      h1 em, h2 em { color: var(--green); font-weight: 500; }
+      .intro-copy { max-width: 650px; margin: 17px auto 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+      .language-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 21px; }
+      .language-pills span { padding: 7px 11px; border: 1px solid #dfd8ca; border-radius: 20px; color: var(--green-dark); font-size: 9px; font-weight: 700; }
+      .run-card { width: min(680px, calc(100% - 32px)); margin: 0 auto 34px; padding: 15px 19px; border: 1px solid #e5ded2; border-radius: 6px; background: var(--paper); text-align: left; }
+      .run-card p { margin: 0 0 8px; color: var(--muted); font-size: 10px; line-height: 1.65; }
+      .run-card pre { overflow: auto; margin: 0 0 8px; padding: 10px 12px; border-radius: 4px; color: #eff5e9; background: #344a34; font-size: 10px; line-height: 1.7; }
+      .run-card code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .run-card a { color: var(--green-dark); font-weight: 700; }
+      .guide-layout { display: grid; grid-template-columns: 170px minmax(0, 960px); justify-content: center; gap: 28px; padding: 0 24px 70px; }
+      .guide-nav { position: sticky; top: 88px; align-self: start; display: grid; gap: 6px; padding-top: 8px; }
+      .guide-nav a { padding: 9px 10px; border-left: 2px solid #ddd6c9; color: var(--muted); font-size: 10px; line-height: 1.4; text-decoration: none; transition: .2s; }
+      .guide-nav a:hover, .guide-nav a.is-active { border-color: var(--green); color: var(--green-dark); background: rgba(86, 116, 77, .06); }
+      .lesson-list { display: grid; gap: 22px; }
+      .lesson {
+        overflow: hidden;
+        border: 1px solid #e5ded2;
+        border-radius: 8px;
+        background: var(--paper);
+        box-shadow: 0 12px 35px rgba(44, 37, 25, .035);
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity .55s ease, transform .55s ease;
+      }
+      .lesson.is-visible { opacity: 1; transform: translateY(0); }
+      .lesson-heading { padding: 24px 27px 15px; }
+      .lesson-number { display: inline-grid; width: 25px; height: 25px; place-items: center; margin-right: 7px; border-radius: 50%; color: white; background: var(--green); font-family: "DM Sans", sans-serif; font-size: 10px; vertical-align: 3px; }
+      .lesson-heading h2 { display: inline; margin: 0; font-size: clamp(23px, 3vw, 31px); }
+      .lesson-heading > p:last-child { max-width: 660px; margin: 10px 0 0 35px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+      .lesson-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr); gap: 22px; padding: 0 27px 27px; align-items: start; }
+      .section-shot { position: sticky; top: 90px; margin: 0; }
+      .section-shot img { width: 100%; border: 1px solid #e5ded2; border-radius: 4px; background: #eee7dc; }
+      .section-shot figcaption { margin-top: 7px; color: #817a6e; font-size: 9px; line-height: 1.5; }
+      .walkthrough { display: grid; gap: 8px; }
+      .code-step { overflow: hidden; border: 1px solid #e7e0d4; border-radius: 4px; background: #f3efe7; animation: line-in .45s both; }
+      .code-line { display: flex; gap: 10px; padding: 9px 11px 6px; background: #eae5da; }
+      .line-number { flex: 0 0 auto; color: #9c9485; font: 9px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .code-line code { color: #31503a; font: 10px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+      .code-step p { margin: 0; padding: 7px 11px 9px 34px; color: #615b51; font-size: 9px; line-height: 1.65; }
+      .code-step:nth-child(2) { animation-delay: .06s; }
+      .code-step:nth-child(3) { animation-delay: .12s; }
+      .code-step:nth-child(4) { animation-delay: .18s; }
+      .code-step:nth-child(5) { animation-delay: .24s; }
+      .code-step:nth-child(6) { animation-delay: .30s; }
+      .beginner-note { margin: 0 27px 26px; padding: 13px 15px; border-left: 3px solid #e98c61; color: #65573f; background: #fff4d8; font-size: 10px; line-height: 1.7; }
+      .beginner-note strong { color: #493d2b; }
+      .guide-footer { padding: 25px; border-top: 1px solid #e5ded2; color: var(--muted); font-size: 10px; text-align: center; }
+      .guide-footer a { color: var(--green-dark); font-weight: 700; }
+      @keyframes line-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: translateX(0); } }
+      @media (max-width: 850px) {
+        .guide-layout { grid-template-columns: 1fr; max-width: 740px; margin: auto; }
+        .guide-nav { position: sticky; z-index: 5; top: 68px; display: flex; overflow: auto; padding: 8px 0; background: #f6f1e7; }
+        .guide-nav a { flex: 0 0 auto; border-left: 0; border-bottom: 2px solid #ddd6c9; }
+      }
+      @media (max-width: 600px) {
+        .guide-hero { padding: 46px 20px 34px; }
+        .intro-copy { font-size: 11px; }
+        .guide-layout { padding: 0 12px 40px; }
+        .lesson-heading { padding: 20px 17px 13px; }
+        .lesson-heading > p:last-child { margin-left: 0; }
+        .lesson-grid { grid-template-columns: 1fr; gap: 15px; padding: 0 17px 20px; }
+        .section-shot { position: static; }
+        .section-shot img { max-height: 310px; object-fit: cover; object-position: top; }
+        .beginner-note { margin: 0 17px 20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        .lesson { opacity: 1; transform: none; }
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script src="guide.js" defer></script>
+  </head>
+  <body>
+    <div class="progress" id="reading-progress" aria-hidden="true"></div>
+    <header class="guide-header">
+      <a class="guide-brand" href="index.html">✳ Le carnet du Glacier d'Alibaba</a>
+      <a href="index.html">Retour à la boutique ↗</a>
+    </header>
+    <main>
+      <section class="guide-hero">
+        <p class="eyebrow">APPRENDRE EN REGARDANT</p>
+        <h1>Comment ce site<br /><em>prend vie.</em></h1>
+        <p class="intro-copy">
+          Voici les coulisses de ta boutique, expliquées simplement. À gauche,
+          une photo d'une partie du site. À droite, quelques lignes de code ;
+          juste dessous, ce que chaque ligne demande à l'ordinateur.
+        </p>
+        <div class="language-pills" aria-label="Technologies utilisées">
+          <span>HTML · la structure</span><span>CSS · le style</span><span>JavaScript · les actions</span>
+        </div>
+      </section>
+      <aside class="run-card">
+        <p><strong>Pour ouvrir le site sur ton ordinateur :</strong> démarre le petit serveur Python dans un terminal, puis laisse cette fenêtre ouverte.</p>
+        <pre><code>cd /home/r-my/Mes_sites/glacier-dalibaba
+python3 -m http.server 8000</code></pre>
+        <p>Ouvre ensuite <a href="http://localhost:8000/">http://localhost:8000/</a> dans le navigateur. L'espace vendeur est sur <a href="http://localhost:8000/admin.html">admin.html</a> ; utilise le même navigateur et le même appareil.</p>
+      </aside>
+
+      <div class="guide-layout">
+        <nav class="guide-nav" aria-label="Chapitres du carnet">
+          <a href="#structure">1 · La page d'accueil</a>
+          <a href="#parfums-code">2 · Les parfums</a>
+          <a href="#interactions">3 · Les filtres</a>
+          <a href="#commande-code">4 · Une commande</a>
+          <a href="#coordonnees-code">5 · Contact &amp; réseaux</a>
+          <a href="#vendeur-code">6 · Le vendeur</a>
+        </nav>
+
+        <div class="lesson-list">
+          <article class="lesson" id="structure">
+            <header class="lesson-heading">
+              <p class="eyebrow">CHAPITRE 1 · HTML</p>
+              <span class="lesson-number">1</span><h2>Une page bien rangée</h2>
+              <p>HTML est le squelette : il indique au navigateur où commence le titre, la navigation et chaque grande partie de la boutique.</p>
+            </header>
+            <div class="lesson-grid">
+              <figure class="section-shot"><img src="captures/01-accueil.png" alt="Capture de la page d'accueil et de sa grande photo de cornet" loading="lazy" /><figcaption>Image 1 · L'accueil présente la boutique avant les parfums.</figcaption></figure>
+              <div class="walkthrough">
+                <div class="code-step"><div class="code-line"><span class="line-number">01</span><code>&lt;header class="site-header"&gt;</code></div><p><strong>&lt;header&gt;</strong> désigne le haut de page. La classe permet ensuite de lui donner un style en CSS.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">02</span><code>&lt;nav aria-label="Navigation principale"&gt;</code></div><p><strong>&lt;nav&gt;</strong> regroupe les liens qui aident à se déplacer. Le texte entre guillemets aide les technologies d'assistance.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">03</span><code>&lt;main id="contenu"&gt;</code></div><p><strong>&lt;main&gt;</strong> marque le contenu principal. Un seul identifiant comme <em>contenu</em> sert de destination au lien « Aller au contenu ».</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">04</span><code>&lt;section id="parfums"&gt;</code></div><p><strong>&lt;section&gt;</strong> sépare une partie cohérente. Son identifiant permet au menu d'arriver directement aux parfums.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">05</span><code>&lt;h1&gt;Une petite pause qui a tout bon.&lt;/h1&gt;</code></div><p><strong>&lt;h1&gt;</strong> est le grand titre de la page. Les niveaux de titres aident aussi à comprendre son organisation.</p></div>
+              </div>
+            </div>
+            <p class="beginner-note"><strong>À retenir :</strong> les mots entre chevrons sont des balises HTML. Elles s'ouvrent, contiennent le texte ou d'autres éléments, puis se ferment.</p>
+          </article>
+
+          <article class="lesson" id="parfums-code">
+            <header class="lesson-heading">
+              <p class="eyebrow">CHAPITRE 2 · HTML + CSS</p>
+              <span class="lesson-number">2</span><h2>Les parfums prennent forme</h2>
+              <p>Chaque parfum est une carte HTML. La grille CSS les aligne et les réorganise lorsque l'écran devient plus petit.</p>
+            </header>
+            <div class="lesson-grid">
+              <figure class="section-shot"><img src="captures/02-parfums.png" alt="Capture des six cartes parfum avec leurs photos et leurs prix" loading="lazy" /><figcaption>Image 2 · Six parfums, leurs photos et le bouton pour les ajouter.</figcaption></figure>
+              <div class="walkthrough">
+                <div class="code-step"><div class="code-line"><span class="line-number">01</span><code>&lt;article class="flavour-card"&gt;</code></div><p><strong>&lt;article&gt;</strong> représente ici une carte indépendante, que l'on peut répéter pour chaque parfum.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">02</span><code>&lt;img src="photo.jpg" alt="Glace aux fruits"&gt;</code></div><p><strong>src</strong> indique où trouver l'image ; <strong>alt</strong> la décrit pour les personnes qui ne peuvent pas la voir.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">03</span><code>.flavour-grid { display: grid; }</code></div><p>Le point avant <em>flavour-grid</em> sélectionne la classe CSS. <strong>display: grid</strong> crée une grille de cartes.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">04</span><code>grid-template-columns: repeat(3, 1fr);</code></div><p>Cette règle crée trois colonnes de même taille sur grand écran. Une règle <em>@media</em> les passe à deux sur téléphone.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">05</span><code>transition: transform .65s ease;</code></div><p>La transition rend le zoom de l'image progressif au survol, plutôt que brusque.</p></div>
+              </div>
+            </div>
+            <p class="beginner-note"><strong>Petit conseil :</strong> les photos sont des images Unsplash chargées depuis Internet. Pour utiliser les vraies photos du glacier, remplace les adresses des images dans <em>index.html</em>.</p>
+          </article>
+
+          <article class="lesson" id="interactions">
+            <header class="lesson-heading">
+              <p class="eyebrow">CHAPITRE 3 · JAVASCRIPT</p>
+              <span class="lesson-number">3</span><h2>Filtrer selon ses envies</h2>
+              <p>JavaScript écoute le clic sur un filtre, puis montre les cartes qui correspondent. La page se met à jour sans être rechargée.</p>
+            </header>
+            <div class="lesson-grid">
+              <figure class="section-shot"><img src="captures/02-parfums.png" alt="Capture des boutons qui filtrent les parfums" loading="lazy" /><figcaption>Image 3 · « Fruit &amp; frais », « Crémeux » ou « Très gourmand ».</figcaption></figure>
+              <div class="walkthrough">
+                <div class="code-step"><div class="code-line"><span class="line-number">01</span><code>document.querySelectorAll(".filter-button")</code></div><p>Cette instruction trouve tous les boutons qui ont la classe <em>filter-button</em>.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">02</span><code>button.addEventListener("click", ...)</code></div><p><strong>addEventListener</strong> signifie « écoute un événement ». Ici, l'événement est un clic.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">03</span><code>const selectedFilter = button.dataset.filter;</code></div><p>Le navigateur lit la catégorie inscrite dans <em>data-filter</em> sur le bouton choisi.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">04</span><code>card.hidden = selectedFilter !== card.dataset.category;</code></div><p>Si la catégorie ne correspond pas, <strong>hidden</strong> cache la carte. Le symbole <em>!==</em> veut dire « différent de ».</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">05</span><code>button.setAttribute("aria-pressed", "true");</code></div><p>La page annonce aussi quel filtre est actif aux lecteurs d'écran. Cela rend la commande plus accessible.</p></div>
+              </div>
+            </div>
+            <p class="beginner-note"><strong>En bref :</strong> HTML fournit les boutons et les cartes, CSS les décore, JavaScript relie le clic au résultat visible.</p>
+          </article>
+
+          <article class="lesson" id="commande-code">
+            <header class="lesson-heading">
+              <p class="eyebrow">CHAPITRE 4 · JAVASCRIPT</p>
+              <span class="lesson-number">4</span><h2>Du panier à la demande</h2>
+              <p>Le navigateur garde le panier et la demande de commande sur l'appareil grâce à <em>localStorage</em>, une petite mémoire locale.</p>
+            </header>
+            <div class="lesson-grid">
+              <figure class="section-shot"><img src="captures/06-commande.png" alt="Capture du formulaire de commande avec heure, service et moyen de paiement" loading="lazy" /><figcaption>Image 4 · Le formulaire demande l'heure, le service et le règlement souhaités.</figcaption></figure>
+              <div class="walkthrough">
+                <div class="code-step"><div class="code-line"><span class="line-number">01</span><code>const ORDERS_KEY = "glacierAlibaba.orders.v1";</code></div><p><strong>const</strong> crée un nom pour une valeur qui ne changera pas : la clé où les commandes sont rangées.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">02</span><code>localStorage.setItem(key, JSON.stringify(value));</code></div><p><strong>setItem</strong> enregistre une valeur. <strong>JSON.stringify</strong> transforme une liste JavaScript en texte que le navigateur peut garder.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">03</span><code>service: "Livraison", time: requestedTime,</code></div><p>La commande garde le mode de service et l'heure souhaitée pour que le vendeur sache quoi organiser.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">04</span><code>payment: "Carte (à confirmer)"</code></div><p>Le site enregistre le moyen de paiement souhaité ; il ne demande pas les numéros de carte et ne débite rien.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">05</span><code>Un seul appareil, pas de serveur</code></div><p>La commande reste dans le navigateur et sur cet appareil. Pour que le vendeur la reçoive à distance, il faudra ajouter un serveur sécurisé.</p></div>
+              </div>
+            </div>
+            <p class="beginner-note"><strong>Important :</strong> ce prototype ne traite pas de paiements. Les options « carte », « espèces » et « paiement mobile » sont seulement des préférences à confirmer.</p>
+          </article>
+
+          <article class="lesson" id="coordonnees-code">
+            <header class="lesson-heading">
+              <p class="eyebrow">CHAPITRE 5 · LIENS HTML</p>
+              <span class="lesson-number">5</span><h2>Rester en contact</h2>
+              <p>Un lien spécial ouvre un e-mail ; les liens des réseaux sociaux ouvrent leur plateforme dans un nouvel onglet.</p>
+            </header>
+            <div class="lesson-grid">
+              <figure class="section-shot"><img src="captures/04-infos.png" alt="Capture des informations pratiques et des liens de contact" loading="lazy" /><figcaption>Image 5 · E-mail, WhatsApp, Instagram et Facebook dans la section pratique.</figcaption></figure>
+              <div class="walkthrough">
+                <div class="code-step"><div class="code-line"><span class="line-number">01</span><code>&lt;a href="mailto:glacierali@gmail.com"&gt;</code></div><p><strong>mailto:</strong> demande au téléphone ou à l'ordinateur d'ouvrir l'application de courrier.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">02</span><code>&lt;a href="https://wa.me/..."&gt;</code></div><p>Un numéro réel au format international remplace les points pour ouvrir une conversation WhatsApp.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">03</span><code>target="_blank" rel="noreferrer"</code></div><p><strong>target</strong> ouvre un nouvel onglet ; <strong>rel</strong> empêche la page ouverte de contrôler celle de la boutique.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">04</span><code>&lt;a href="https://instagram.com/"&gt;</code></div><p>Le site mène pour l'instant à la plateforme, pas à un vrai profil. Le nom affiché est un exemple à remplacer.</p></div>
+              </div>
+            </div>
+            <p class="beginner-note"><strong>À personnaliser :</strong> le numéro WhatsApp et les noms Instagram/Facebook sont fictifs, comme demandé. Ajoute les vraies coordonnées avant de publier le site.</p>
+          </article>
+
+          <article class="lesson" id="vendeur-code">
+            <header class="lesson-heading">
+              <p class="eyebrow">CHAPITRE 6 · ESPACE VENDEUR</p>
+              <span class="lesson-number">6</span><h2>Le carnet du glacier</h2>
+              <p>La page vendeur relit les demandes enregistrées dans le même navigateur et permet de faire avancer leur état.</p>
+            </header>
+            <div class="lesson-grid">
+              <figure class="section-shot"><img src="captures/05-vendeur.png" alt="Capture du tableau de bord local avec une commande fictive" loading="lazy" /><figcaption>Image 6 · Un exemple de commande fictive dans le tableau de bord.</figcaption></figure>
+              <div class="walkthrough">
+                <div class="code-step"><div class="code-line"><span class="line-number">01</span><code>const orders = JSON.parse(raw);</code></div><p><strong>JSON.parse</strong> retransforme le texte enregistré en liste exploitable par JavaScript.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">02</span><code>orders.filter((order) =&gt; order.status === status)</code></div><p><strong>filter</strong> garde uniquement les commandes dont l'état correspond au filtre sélectionné.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">03</span><code>element.textContent = customerName;</code></div><p><strong>textContent</strong> affiche le texte du client sans le traiter comme du code HTML.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">04</span><code>select.addEventListener("change", saveStatus);</code></div><p>Lorsque le vendeur choisit un nouvel état, JavaScript enregistre ce changement dans le navigateur.</p></div>
+                <div class="code-step"><div class="code-line"><span class="line-number">05</span><code>window.addEventListener("storage", ...)</code></div><p>Le navigateur avertit l'autre onglet si une commande change dans ce même profil de navigateur.</p></div>
+              </div>
+            </div>
+            <p class="beginner-note"><strong>Pour aller plus loin :</strong> un serveur et une base de données permettront un vrai tableau partagé, des comptes vendeurs protégés et des notifications.</p>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer class="guide-footer">Fin du carnet · <a href="index.html">Retourner au Glacier d'Alibaba</a></footer>
+  </body>
+</html>
